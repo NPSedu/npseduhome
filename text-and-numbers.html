@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary, ASCII and Hex — NPSedu</title>
+<meta name="description" content="Year 7 independent lesson: revisit binary, decode ASCII messages and learn hexadecimal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* Year 7 / EAL: one activity at a time, short sentences, read-aloud on every panel, big tap targets for iPad. */
+:root{
+  --bg:#f4f6fb;--surface:#ffffff;--surface2:#f0f4fa;--ink:#14213d;--muted:#55627a;--line:#d8e0ec;--field:#aab8cf;
+  --accent:#0d7a6a;--accent-ink:#ffffff;--accent-soft:#dcf3ee;
+  --hero:#13234a;--on-hero:#ffffff;--hero-muted:#c3d0ea;--hero-card:#1d3263;--hero-accent:#6fe3cc;--hero-line:#34508c;
+  --good:#0a6a4b;--good-soft:#def4e9;--try:#a14a08;--try-soft:#fde9d7;
+  --note:#fff4d6;--note-line:#e0ae3a;--note-ink:#5a4100;
+  --hl:#ffe08a;--hl-ink:#3d2c00;
+  --code-bg:#0f1c38;--code-ink:#a7f0dc;
+  --body:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1628;--surface:#16213a;--surface2:#1c2946;--ink:#e9effc;--muted:#a9b6cf;--line:#2c3b5e;--field:#4b5d85;
+  --accent:#4fd1b9;--accent-ink:#072019;--accent-soft:#133a35;
+  --hero:#0a1122;--hero-card:#16233f;--hero-line:#2c3b5e;
+  --good:#6fe0b6;--good-soft:#12372c;--try:#ffb877;--try-soft:#3f270f;
+  --note:#352b12;--note-line:#a7832a;--note-ink:#ffe1a0;--hl:#6b5300;--hl-ink:#fff3c4;
+  --code-bg:#0a1224;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1628;--surface:#16213a;--surface2:#1c2946;--ink:#e9effc;--muted:#a9b6cf;--line:#2c3b5e;--field:#4b5d85;
+  --accent:#4fd1b9;--accent-ink:#072019;--accent-soft:#133a35;
+  --hero:#0a1122;--hero-card:#16233f;--hero-line:#2c3b5e;
+  --good:#6fe0b6;--good-soft:#12372c;--try:#ffb877;--try-soft:#3f270f;
+  --note:#352b12;--note-line:#a7832a;--note-ink:#ffe1a0;--hl:#6b5300;--hl-ink:#fff3c4;
+  --code-bg:#0a1224;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 var(--body);padding-bottom:96px}
+button,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0 0 12px}
+code,.mono{font-family:var(--mono);font-weight:500}
+:focus-visible{outline:3px solid #e59123;outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+[hidden]{display:none!important}
+
+/* top */
+.crumb{background:var(--hero);border-bottom:1px solid var(--hero-line);font-size:13px;font-weight:600;padding:9px 0}
+.crumb a{color:var(--hero-muted);text-decoration:none}.crumb a:hover{color:#fff;text-decoration:underline}
+.crumb span{color:var(--hero-muted);opacity:.6;margin:0 6px}.crumb b{color:#fff}
+header.top{background:var(--hero);color:var(--on-hero);padding:24px 0 22px}
+.kicker{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-accent)}
+h1{font-size:clamp(28px,5vw,42px);margin:8px 0 12px}
+.goals{list-style:none;padding:0;margin:0;display:grid;gap:6px;color:var(--hero-muted)}
+.goals li{display:flex;gap:10px;align-items:baseline}
+.goals b{color:#fff}
+.clock{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--hero-card);border:1px solid var(--hero-line);border-radius:14px;padding:14px 16px;margin-top:18px}
+.clock .time{font:700 26px/1 var(--mono)}
+.clock .now{flex:1 1 220px;color:var(--hero-muted);font-size:16px}
+.clock .now b{color:#fff}
+.clock button{background:var(--hero-accent);color:#062019;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.timeline{flex-basis:100%;position:relative;height:26px}
+.timeline .segs{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--hero-line)}
+.timeline .segs span{border-right:2px solid var(--hero-card)}
+.timeline .segs span:last-child{border-right:0}
+.timeline .fill{position:absolute;left:0;top:0;height:8px;border-radius:5px;background:var(--hero-accent);width:0;transition:width .5s}
+.timeline .labels{display:flex;font-size:11px;color:var(--hero-muted);margin-top:3px}
+.timeline .labels span{overflow:hidden;white-space:nowrap}
+
+/* tabs */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(10,20,40,.06)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+.tab{flex:0 0 auto;min-width:104px;text-align:left;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:7px 11px 8px;cursor:pointer;font-size:15px;font-weight:600;line-height:1.25}
+.tab small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.tab .pbar{height:5px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.tab .pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.tab[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tab[aria-current="true"] small{color:var(--accent-ink);opacity:.85}
+.tab[aria-current="true"] .pbar{background:rgba(255,255,255,.35)}
+.tab[aria-current="true"] .pbar i{background:var(--accent-ink)}
+
+/* stage + panels */
+main{padding-top:22px}
+.stage{display:none}.stage.on{display:block}
+.stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:6px}
+.stage-head h2{font-size:clamp(24px,4vw,32px)}
+.chip{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px}
+.chip.star{background:var(--note);color:var(--note-ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.panel::after{content:"";display:block;clear:both}
+.panel h3{font-size:21px;margin-bottom:10px}
+.panel h3 .q{color:var(--accent)}
+.say{float:right;margin:-4px -4px 8px 12px;background:var(--surface2);border:1px solid var(--field);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px;color:var(--ink)}
+.say.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.note{background:var(--note);border-left:4px solid var(--note-line);color:var(--note-ink);padding:12px 15px;border-radius:8px;margin:14px 0}
+.note b{color:inherit}
+.key{background:var(--accent-soft);border-left:4px solid var(--accent);padding:12px 15px;border-radius:8px;margin:14px 0;font-size:19px}
+.example{background:var(--surface2);border:1px dashed var(--field);border-radius:12px;padding:14px 16px;margin:14px 0}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+ol.howto{margin:8px 0 12px;padding-left:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+ol.howto li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+ol.howto li::before{content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:2px}
+
+/* key words */
+.kw{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:6px 0 4px}
+.kw div{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;line-height:1.45}
+.kw b{display:block;color:var(--accent);font-size:17px}
+.kw span{font-size:16px}
+
+/* how this page works */
+.how{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.how li{background:var(--surface2);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;line-height:1.35}
+.how .ic{font-size:24px;flex:0 0 auto}
+
+/* tables */
+.tbl{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+thead th{background:var(--surface2);font-size:15px;color:var(--muted);font-weight:600}
+td.c,th.c{text-align:center}
+tr.break td{background:var(--surface2);text-align:center;font-weight:600;color:var(--muted);font-size:15px}
+th.big{font:700 24px var(--mono);text-align:center;width:60px}
+.pv{width:100%;table-layout:fixed}
+.pv td,.pv th{text-align:center;font-family:var(--mono);padding:8px 2px;font-size:18px}
+.pv thead th{color:var(--ink)}
+.pv td.one{background:var(--hl);color:var(--hl-ink);font-weight:700}
+
+/* inputs */
+.f{width:100%;min-width:76px;font:500 19px/1.3 var(--mono);padding:10px 11px;border:2px solid var(--field);border-radius:10px;background:var(--surface);min-height:48px}
+.f.work{font-family:var(--body);font-size:16px;min-width:150px}
+.f.wide{max-width:420px}
+textarea.f{font-family:var(--body);font-size:18px;line-height:1.5;min-height:110px;resize:vertical}
+.f:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.f.ok,.bits.ok,.radios.ok{border-color:var(--good);background:var(--good-soft)}
+.f.no,.bits.no,.radios.no{border-color:var(--try);background:var(--try-soft)}
+label.inl{display:block;font-weight:600;margin:14px 0 6px}
+.ans{display:block;font:600 14px var(--mono);color:var(--try);margin-top:4px}
+.rowmsg{font-size:15px;color:var(--muted);margin-top:4px}
+.rowmsg.bad{color:var(--try)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.opt{font-weight:400;color:var(--muted);font-size:15px}
+
+/* sentence starters */
+.starters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}
+.starters > span{font-size:14px;font-weight:600;color:var(--muted);margin-right:2px}
+.starters button{background:var(--accent-soft);color:var(--accent);border:1px solid transparent;border-radius:999px;padding:6px 13px;font-size:15px;font-weight:600;cursor:pointer;min-height:40px}
+.wordbank{font-size:15px;color:var(--muted);margin-top:6px}
+.wordbank b{background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-weight:600;border-radius:6px;padding:1px 8px;margin:2px 2px;display:inline-block}
+
+/* bits */
+.bits{display:inline-grid;grid-template-columns:repeat(8,minmax(36px,52px));gap:5px;padding:5px;border:2px solid transparent;border-radius:12px}
+.bits.n4{grid-template-columns:repeat(4,minmax(48px,62px))}
+.bit{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--field);background:var(--surface);border-radius:10px;padding:3px 0 5px;cursor:pointer;min-height:60px}
+.bit small{font:500 12px var(--mono);color:var(--muted)}
+.bit b{font:700 24px/1.1 var(--mono)}
+.bit[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.bit[aria-pressed="true"] small{color:var(--accent-ink);opacity:.8}
+.explorer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.explorer .out{font:600 19px var(--mono)}
+.explorer .out b{font-size:28px;color:var(--accent)}
+.byte{display:inline-flex;gap:3px}
+.byte .gap{width:10px;min-width:10px}
+.byte span{display:flex;flex-direction:column;align-items:center;min-width:28px;font:700 21px/1.2 var(--mono);border-radius:6px;padding:1px 2px}
+.byte small{font:500 11px var(--mono);color:var(--muted)}
+.show-ones .byte span.one{background:var(--hl);color:var(--hl-ink)}
+.show-ones .byte span.one small{color:var(--hl-ink)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.chain span{background:var(--code-bg);color:var(--code-ink);font:700 22px var(--mono);border-radius:10px;padding:8px 14px}
+.chain i{font-style:normal;color:var(--muted);font-size:22px}
+.chars{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.chars span{width:42px;height:50px;display:flex;align-items:center;justify-content:center;border:2px solid var(--field);border-radius:8px;font:700 22px var(--mono);background:var(--surface2)}
+.chars span.sp{border-style:dashed;color:var(--muted);font-size:13px;font-family:var(--body)}
+
+/* actions & feedback */
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:11px 20px;font-weight:700;cursor:pointer;min-height:48px}
+.btn.alt{background:var(--surface2);color:var(--ink);border:1px solid var(--field)}
+.btn.hl{background:var(--hl);color:var(--hl-ink)}
+.btn:hover{filter:brightness(1.07)}
+.fb{flex-basis:100%;font-size:17px}
+.fb.good{color:var(--good);font-weight:600}
+.fb .tip{display:block;color:var(--ink);margin-top:6px;background:var(--note);border-radius:8px;padding:8px 12px;font-size:16px}
+.cp{background:var(--note);border-left:4px solid var(--note-line);color:var(--note-ink);padding:10px 14px;border-radius:8px;margin-top:10px;font-size:16px}
+details.model{margin-top:8px;background:var(--surface2);border-radius:10px;padding:8px 12px}
+details.model summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:36px;display:flex;align-items:center}
+details.model p{margin:8px 0 2px}
+.hint{font-size:15px;color:var(--muted);margin-top:4px}
+.steps-ex tr[hidden]{display:none}
+.radios{display:flex;flex-direction:column;gap:8px;border:2px solid transparent;border-radius:10px;padding:6px}
+.radios label{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px}
+.radios input,.conf input{width:26px;height:26px;accent-color:var(--accent)}
+.conf td{text-align:center}.conf td:first-child{text-align:left}
+.nextbar{display:flex;justify-content:space-between;gap:10px;margin:22px 0 10px;flex-wrap:wrap}
+.handin{border:2px solid var(--accent)}
+
+/* reference blocks */
+.ascii{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px;margin:8px 0 12px}
+.ascii div{border:1px solid var(--line);border-radius:8px;padding:5px 3px;text-align:center;background:var(--surface2);line-height:1.3}
+.ascii b{display:block;font:700 21px var(--mono)}
+.ascii span{font:500 15px var(--mono);color:var(--muted)}
+.hexkey{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:8px 0}
+.hexkey div{text-align:center;border:1px solid var(--line);border-radius:8px;padding:5px 0;font:500 13px/1.35 var(--mono);background:var(--surface2)}
+.hexkey div.letter{background:var(--accent-soft);border-color:var(--accent)}
+.hexkey b{display:block;font-size:20px;color:var(--accent)}
+
+/* floating + dialogs */
+.fab{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:30}
+.fab button{border:0;border-radius:999px;padding:13px 20px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(10,20,40,.25);min-height:50px}
+.fab .ref{background:var(--hero);color:#fff}
+.fab .stuck{background:var(--note-line);color:#2d1f00}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(680px,calc(100vw - 32px));width:100%;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,14,30,.55)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.dlg-head h2{font-size:21px}
+.dlg-body{padding:16px 18px;max-height:72vh;overflow:auto}
+.x{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;min-height:44px}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 16px}
+footer button{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--muted);cursor:pointer}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .panel{padding:16px 14px}
+  th,td{padding:6px}
+  .bits{grid-template-columns:repeat(8,minmax(30px,1fr));width:100%}
+  .bit{min-height:52px}.bit b{font-size:20px}.bit small{font-size:9px}
+  .byte span{min-width:22px;font-size:18px}.byte small{font-size:9px}
+  .fab{left:16px;right:16px}.fab button{flex:1;padding:12px 10px}
+  .hexkey{grid-template-columns:repeat(4,1fr)}
+  .say{float:none;display:block;margin:0 0 10px auto}
+}
+@media print{.fab,nav.tabs,.clock,.actions,.nextbar,.say{display:none!important}.stage{display:block!important}}
+</style>
+</head>
+<body>
+<div class="crumb"><div class="wrap"><a href="index.html">NPSedu</a><span>›</span><b>How computers store text and numbers</b></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Year 7 · Independent lesson · 80 minutes</div>
+    <h1>How computers store text and numbers</h1>
+    <ul class="goals">
+      <li>🔢 <span><b>Practise binary</b> (numbers made of 0 and 1).</span></li>
+      <li>🕵️ <span><b>Decode a secret message</b> made of letters in binary.</span></li>
+      <li>⚡ <span><b>Learn hex</b>, a shorter way to write binary.</span></li>
+    </ul>
+    <div class="clock" aria-label="Lesson clock">
+      <div class="time" id="clockTime">00:00</div>
+      <div class="now" id="clockNow">Press <b>Start lesson</b> when your teacher says go.</div>
+      <button id="clockBtn" type="button">Start lesson</button>
+      <div class="timeline">
+        <div class="segs" id="segs"></div>
+        <div class="fill" id="clockFill"></div>
+        <div class="labels" id="segLabels"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Activities"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap">
+
+<!-- ============ ACTIVITY 1 ============ -->
+<section class="stage" data-title="Activity 1 · Binary warm-up" data-short="Binary">
+  <div class="stage-head"><h2>Activity 1 · Binary warm-up</h2><span class="chip">10 minutes</span></div>
+
+  <div class="panel">
+    <h3>How to use this page</h3>
+    <ul class="how">
+      <li><span class="ic">🔊</span><span>Press <b>Listen</b> to hear the words read out.</span></li>
+      <li><span class="ic">✏️</span><span>Type or write your answer in the box.</span></li>
+      <li><span class="ic">✅</span><span>Press <b>Check answers</b>.</span></li>
+      <li><span class="ic">🟩</span><span><b>Green</b> means correct. <b>Orange</b> means try again.</span></li>
+      <li><span class="ic">🆘</span><span>Stuck? Press <b>I’m stuck</b> at the bottom.</span></li>
+      <li><span class="ic">💾</span><span>Your work saves by itself.</span></li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>Key words</h3>
+    <div class="kw">
+      <div><b>binary</b><span>Numbers made only of 0 and 1.</span></div>
+      <div><b>bit</b><span>One binary digit: a 0 or a 1.</span></div>
+      <div><b>byte</b><span>8 bits together. Example: 01000001</span></div>
+      <div><b>denary</b><span>Our normal numbers, using 0 to 9.</span></div>
+      <div><b>place value</b><span>How much each column is worth.</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Binary to denary</h3>
+    <p>Each column has a <b>place value</b>:</p>
+    <div class="tbl"><table class="pv"><thead><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead></table></div>
+    <div class="key">To change binary into denary, <b>add the place values that have a 1 under them.</b></div>
+    <div class="example">
+      <div class="lbl">Example: 00101010</div>
+      <div class="tbl"><table class="pv"><thead><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead>
+      <tbody><tr><td>0</td><td>0</td><td class="one">1</td><td>0</td><td class="one">1</td><td>0</td><td class="one">1</td><td>0</td></tr></tbody></table></div>
+      <p>There is a 1 under <b>32</b>, <b>8</b> and <b>2</b>.</p>
+      <p style="margin:0"><code>32 + 8 + 2 = 42</code></p>
+    </div>
+    <h3 style="margin-top:18px">Try it</h3>
+    <p>Tap a bit to change it from 0 to 1. Watch the denary number change.</p>
+    <div class="explorer">
+      <div class="bits explorer-bits" id="exp8" data-n="8"></div>
+      <div class="out" id="exp8out"></div>
+    </div>
+    <div class="actions"><button type="button" class="btn alt" id="exp8ex">Show the example</button><button type="button" class="btn alt" id="exp8clr">Clear</button></div>
+  </div>
+
+  <section class="panel task" data-sec="a1a" data-hl data-tip="Look at the small numbers above each digit. Add only the numbers that have a 1 under them. Press 💡 Highlight the 1s for help." data-cp="The first answer is <b>13</b> (8 + 4 + 1). If yours is different, check which numbers you added.">
+    <h3><span class="q">A.</span> Change these binary numbers into denary</h3>
+    <div class="tbl"><table><thead><tr><th>Binary</th><th>Working <span class="opt">(optional)</span></th><th style="width:120px">Denary</th></tr></thead><tbody id="t-a1a"></tbody></table></div>
+  </section>
+
+  <section class="panel task" data-sec="a1b" data-tip="Start at 128. Does it fit into your number? Yes: make it 1 and take it away. No: leave it as 0. Then move to the next column." data-cp="18 in binary is <b>00010010</b> (16 + 2). If yours is different, check which columns you used.">
+    <h3><span class="q">B.</span> Change these denary numbers into binary</h3>
+    <ol class="howto">
+      <li><span>Start at <b>128</b>, on the left.</span></li>
+      <li><span>Does it fit into your number? <b>Yes:</b> tap it to make a 1 and take it away. <b>No:</b> leave it as 0.</span></li>
+      <li><span>Move to the next column. Keep going until you reach <b>1</b>.</span></li>
+    </ol>
+    <div class="example"><div class="lbl">Example: 20</div>
+      <p style="margin:0">128 no · 64 no · 32 no · <b>16 yes</b> (20 − 16 = 4) · 8 no · <b>4 yes</b> (4 − 4 = 0) · 2 no · 1 no → <code>00010100</code></p></div>
+    <div class="tbl"><table><thead><tr><th style="width:80px">Denary</th><th>Binary (tap each bit)</th></tr></thead><tbody id="t-a1b"></tbody></table></div>
+  </section>
+</section>
+
+<!-- ============ ACTIVITY 2 ============ -->
+<section class="stage" data-title="Activity 2 · Letters in binary" data-short="ASCII">
+  <div class="stage-head"><h2>Activity 2 · How can binary show letters?</h2><span class="chip">10 minutes</span></div>
+
+  <div class="panel">
+    <h3>Key words</h3>
+    <div class="kw">
+      <div><b>character</b><span>A letter, number, symbol or space.</span></div>
+      <div><b>character set</b><span>A list that gives every character its own number code.</span></div>
+      <div><b>ASCII</b><span>(say “ASK-ee”) One character set. In ASCII, A = 65.</span></div>
+      <div><b>encode</b><span>Change letters into code.</span></div>
+      <div><b>decode</b><span>Change code back into letters.</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Every letter has a number</h3>
+    <p>Computers can only store numbers. So every letter gets a <b>number code</b>.</p>
+    <p>In <b>ASCII</b>, capital <b>A</b> has the code <b>65</b>. The computer stores 65 in binary.</p>
+    <div class="lbl">Encode</div>
+    <div class="chain"><span>A</span><i>→</i><span>65</span><i>→</i><span>01000001</span></div>
+    <div class="lbl">Decode: go backwards</div>
+    <div class="chain"><span>01000001</span><i>→</i><span>65</span><i>→</i><span>A</span></div>
+    <div class="note"><b>Did you know?</b> ASCII codes fit in 7 bits. We add a 0 at the start to make 8 bits.</div>
+  </div>
+
+  <div class="panel">
+    <h3>ASCII table</h3>
+    <p>Find the letter, then read its code under it. You can also open this table any time with the <b>Reference</b> button.</p>
+    <div class="ascii" data-ascii></div>
+    <div class="key">A <b>space</b> has the code <b>32</b>.</div>
+  </div>
+
+  <section class="panel task" data-sec="a2" data-tip="Use the ASCII table above. For question 3, add the place values with a 1 under them: 64 + 2.">
+    <h3><span class="q">1.</span> What does a character set do?</h3>
+    <textarea class="f" id="a2-q1" data-id="a2-q1" data-label="2.1 What does a character set do?" aria-label="What does a character set do?"></textarea>
+    <div class="starters" data-for="a2-q1"><span>Tap to start:</span><button type="button">A character set is a list that…</button><button type="button">It gives each character…</button></div>
+    <div class="wordbank">Word bank: <b>letter</b><b>character</b><b>number</b><b>code</b><b>matches</b></div>
+    <details class="model" data-for="a2-q1" hidden><summary>Compare with a model answer</summary><p>A character set is a list that gives every character (letters, numbers, symbols and the space) its own number code. Then the computer can store text as binary numbers.</p></details>
+
+    <h3 style="margin-top:24px"><span class="q">2.</span> What is the ASCII code for <b>M</b>?</h3>
+    <div style="max-width:160px" id="slot-a2m"></div>
+
+    <h3 style="margin-top:24px"><span class="q">3.</span> A computer stores <code>01000010</code>. What letter is it?</h3>
+    <div class="byte" id="a2-byte"></div>
+    <ol class="howto" style="margin-top:12px">
+      <li><span>Change the binary into denary.</span></li>
+      <li><span>Find that number in the ASCII table.</span></li>
+    </ol>
+    <div id="slot-a2q3"></div>
+  </section>
+</section>
+
+<!-- ============ ACTIVITY 3 ============ -->
+<section class="stage" data-title="Activity 3 · Message decoder" data-short="Decoder">
+  <div class="stage-head"><h2>Activity 3 · Become a message decoder</h2><span class="chip">20 minutes</span></div>
+
+  <section class="panel task" data-sec="a3a" data-hl data-tip="First change the byte into denary. Then find that number in the ASCII table. All the answers are between 65 and 90." data-cp="The first word is <b>CODE</b>. If you got something different, check your adding before you carry on.">
+    <h3><span class="q">A.</span> Decode the secret message</h3>
+    <ol class="howto">
+      <li><span>Change each byte into <b>denary</b>.</span></li>
+      <li><span>Find the <b>letter</b> in the ASCII table below.</span></li>
+      <li><span>Write the whole message at the bottom.</span></li>
+    </ol>
+    <div class="ascii" data-ascii></div>
+    <div class="tbl"><table><thead><tr><th>Binary</th><th style="width:120px">Denary</th><th style="width:96px">Letter</th></tr></thead><tbody id="t-a3a"></tbody></table></div>
+    <label class="inl" for="a3a-msg">The message says…</label>
+    <div id="slot-a3amsg"></div>
+  </section>
+
+  <section class="panel task" data-sec="a3b" data-tip="Find each letter’s code in the ASCII table. Then change it into binary, starting at 128. Every capital letter starts 010…">
+    <h3><span class="q">B.</span> Encode your own word</h3>
+    <p>Choose a word with <b>5 to 8 letters</b>. Then press <b>Make my table</b>.</p>
+    <p class="muted">No ideas? Try <b>ROBOT</b>, <b>PLANET</b>, <b>PYTHON</b> or <b>BINARY</b>.</p>
+    <label class="inl" for="a3b-word">My word</label>
+    <div class="actions" style="margin-top:0">
+      <input class="f wide" id="a3b-word" data-id="a3b-word" data-label="3B My chosen word" maxlength="8" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" style="flex:1 1 200px;text-transform:uppercase">
+      <button type="button" class="btn alt" id="a3b-make">Make my table</button>
+    </div>
+    <div class="rowmsg bad" id="a3b-msg"></div>
+    <div class="tbl"><table><thead><tr><th>Letter</th><th style="width:150px">ASCII code</th><th>8-bit binary</th></tr></thead><tbody id="t-a3b"></tbody></table></div>
+  </section>
+
+  <div class="panel">
+    <h3><span class="q">C.</span> Check your code</h3>
+    <p>Choose <b>two</b> of your binary codes from part B. Change them back into denary. Do they match your letters?</p>
+    <div class="example"><div class="lbl">Example</div><p style="margin:0"><code>01010010 = 64 + 16 + 2 = 82 = R ✓</code></p></div>
+    <label class="inl" for="a3c-1">Check 1</label>
+    <textarea class="f" id="a3c-1" data-id="a3c-1" data-label="3C Check 1" style="min-height:70px"></textarea>
+    <div class="starters" data-for="a3c-1"><span>Tap to start:</span><button type="button">01______ = ___ + ___ = ___ = letter ___</button></div>
+    <label class="inl" for="a3c-2">Check 2</label>
+    <textarea class="f" id="a3c-2" data-id="a3c-2" data-label="3C Check 2" style="min-height:70px"></textarea>
+    <div class="starters" data-for="a3c-2"><span>Tap to start:</span><button type="button">01______ = ___ + ___ = ___ = letter ___</button></div>
+  </div>
+
+  <section class="panel task" data-sec="a3d" data-tip="Count every letter, and count the space too. 1 character = 1 byte. 1 byte = 8 bits.">
+    <h3><span class="q">D.</span> How much space?</h3>
+    <div class="key"><b>1 character = 1 byte.</b> A space is a character too. <b>1 byte = 8 bits.</b></div>
+    <p>How many <b>bytes</b> does <code>HELLO WORLD</code> need? How many <b>bits</b> is that?</p>
+    <div class="chars" id="hwChars"></div>
+    <div class="grid2" id="slot-a3d" style="max-width:420px"></div>
+    <label class="inl" for="a3d-w">Working <span class="opt">(optional)</span></label>
+    <input class="f work" id="a3d-w" data-id="a3d-w" data-label="3D Working" autocomplete="off" placeholder="e.g. ___ bytes × 8 = ___ bits">
+  </section>
+</section>
+
+<!-- ============ ACTIVITY 4 ============ -->
+<section class="stage" data-title="Activity 4 · Meet hexadecimal" data-short="Hex">
+  <div class="stage-head"><h2>Activity 4 · Meet hexadecimal</h2><span class="chip">10 minutes</span></div>
+
+  <div class="panel">
+    <h3>Key words</h3>
+    <div class="kw">
+      <div><b>hexadecimal (hex)</b><span>A number system with 16 digits: 0 to 9, then A to F.</span></div>
+      <div><b>base 16</b><span>It uses 16 different digits.</span></div>
+      <div><b>group of four</b><span>Half a byte: 4 bits. Example: 1101</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Why hex?</h3>
+    <p>Binary numbers are long. They are easy to copy wrong. <b>Hex</b> is a shorter way to write the same number.</p>
+    <div class="chain"><span>01101101</span><i>→</i><span>6D</span></div>
+    <p>Hex has <b>16 digits</b>. After 9, it uses <b>letters</b>:</p>
+    <div class="hexkey" data-hexkey></div>
+    <p class="muted" style="font-size:16px">Each box shows: the hex digit, its denary value, and its 4 bits.</p>
+    <div class="key"><b>1 hex digit = 4 bits.</b> &nbsp; <b>2 hex digits = 8 bits = 1 byte.</b></div>
+    <h3 style="margin-top:18px">Try it</h3>
+    <p>A group of four uses the place values <b>8, 4, 2, 1</b>. Tap the bits to see the hex digit.</p>
+    <div class="explorer">
+      <div class="bits n4 explorer-bits" id="exp4" data-n="4"></div>
+      <div class="out" id="exp4out"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Example: change <code>01101101</code> into hex</h3>
+    <p>Press <b>Next step</b> to see each step.</p>
+    <div class="tbl"><table class="steps-ex" id="hexSteps"><thead><tr><th style="width:60px">Step</th><th>What to do</th><th>Result</th></tr></thead><tbody>
+      <tr><td class="c">1</td><td>Split into 2 groups of 4</td><td><code>0110</code> and <code>1101</code></td></tr>
+      <tr hidden><td class="c">2</td><td>Use 8, 4, 2, 1 for each group</td><td><code>6</code> and <code>13</code><br><span class="muted" style="font-size:15px">0110 = 4 + 2 · 1101 = 8 + 4 + 1</span></td></tr>
+      <tr hidden><td class="c">3</td><td>Change each number into a hex digit</td><td><code>6</code> and <code>D</code></td></tr>
+      <tr hidden><td class="c">4</td><td>Put the two digits together</td><td><code><b>6D</b></code></td></tr>
+    </tbody></table></div>
+    <div class="actions"><button type="button" class="btn alt" id="hexNext">Next step</button></div>
+    <div class="note"><b>Careful!</b> 13 becomes <b>D</b>. Do not write <code>613</code>.</div>
+  </div>
+
+  <section class="panel task" data-sec="a4" data-hl data-tip="Split the byte into 2 groups of 4. Use 8, 4, 2, 1 for each group on its own. 10 = A, 11 = B, 12 = C, 13 = D, 14 = E, 15 = F." data-cp="The first answer is <b>2A</b>. Did you use <b>8, 4, 2, 1</b> for each group on its own?">
+    <h3>Try these</h3>
+    <div class="tbl"><table><thead><tr><th>Binary</th><th>Left group</th><th>Right group</th><th>Hex</th></tr></thead><tbody id="t-a4"></tbody></table></div>
+  </section>
+</section>
+
+<!-- ============ ACTIVITY 5 ============ -->
+<section class="stage" data-title="Activity 5 · Hex challenges" data-short="Hex challenges">
+  <div class="stage-head"><h2>Activity 5 · Hex challenges</h2><span class="chip">20 minutes</span></div>
+
+  <div class="panel">
+    <h3>Hex key</h3>
+    <div class="hexkey" data-hexkey></div>
+  </div>
+
+  <section class="panel task" data-sec="a5a" data-hl data-tip="Split the byte into 2 groups of 4. Use 8, 4, 2, 1 for each group on its own. 10 = A, 11 = B, 12 = C, 13 = D, 14 = E, 15 = F.">
+    <h3><span class="q">A.</span> Change binary into hex</h3>
+    <div class="tbl"><table><thead><tr><th>Binary</th><th>Left group</th><th>Right group</th><th>Hex</th></tr></thead><tbody id="t-a5a"></tbody></table></div>
+  </section>
+
+  <section class="panel task" data-sec="a5b" data-tip="Change each hex digit into exactly 4 bits, using 8, 4, 2, 1. Use the hex key at the top of this page.">
+    <h3><span class="q">B.</span> Change hex into binary</h3>
+    <p>Now go backwards. Change <b>each hex digit into exactly 4 bits</b>. Then put them together.</p>
+    <div class="example"><div class="lbl">Example: 3E</div><p style="margin:0"><code>3 → 0011</code> &nbsp; <code>E = 14 → 1110</code> &nbsp; → &nbsp; <code>00111110</code></p></div>
+    <div class="tbl"><table><thead><tr><th>Hex</th><th>1st digit (4 bits)</th><th>2nd digit (4 bits)</th><th>Full 8 bits</th></tr></thead><tbody id="t-a5b"></tbody></table></div>
+  </section>
+
+  <section class="panel task" data-sec="a5c" data-tip="Each group of 4 bits makes its own hex digit. Do not add the groups together. Each hex digit becomes exactly 4 bits.">
+    <h3><span class="q">C.</span> Spot the mistakes <span class="chip star">⭐ Challenge</span></h3>
+    <p><b>Mistake 1.</b> Sam says <code>0001 0001</code> in hex is <code>2</code>, because “1 + 1 = 2”.</p>
+    <label class="inl">What is the correct hex answer?</label>
+    <div style="max-width:160px" id="slot-a5cm1"></div>
+    <label class="inl" for="a5c-m1why">How should Sam do it?</label>
+    <textarea class="f" id="a5c-m1why" data-id="a5c-m1why" data-label="5C Mistake 1 explanation"></textarea>
+    <div class="starters" data-for="a5c-m1why"><span>Tap to start:</span><button type="button">Sam should split the byte into…</button><button type="button">Each group of 4 bits…</button><button type="button">Sam should not add…</button></div>
+    <details class="model" data-for="a5c-m1why" hidden><summary>Compare with a model answer</summary><p>Sam should split the byte into two groups: 0001 and 0001. Each group makes its own hex digit: 1 and 1. So the answer is 11. You do not add the groups together.</p></details>
+
+    <p style="margin-top:24px"><b>Mistake 2.</b> Ana changes hex <code>A3</code> into <code>10100011</code>. Ben says it should be <code>103</code>.</p>
+    <label class="inl">Who is correct?</label>
+    <div class="radios" data-id="a5c-m2" data-ans="first" data-kind="radio" data-label="5C Mistake 2 who is correct">
+      <label><input type="radio" name="a5c-m2" value="first"> Ana: <code>10100011</code></label>
+      <label><input type="radio" name="a5c-m2" value="second"> Ben: <code>103</code></label>
+    </div>
+    <label class="inl" for="a5c-m2why">Why?</label>
+    <textarea class="f" id="a5c-m2why" data-id="a5c-m2why" data-label="5C Mistake 2 explanation"></textarea>
+    <div class="starters" data-for="a5c-m2why"><span>Tap to start:</span><button type="button">___ is correct because…</button><button type="button">A = 10, which is ____ in 4 bits.</button><button type="button">3 is ____ in 4 bits.</button></div>
+    <details class="model" data-for="a5c-m2why" hidden><summary>Compare with a model answer</summary><p>Ana is correct. A = 10, which is 1010 (8 + 2). 3 is 0011 (2 + 1). Put them together: 10100011. Ben wrote 10 and 3 as denary, but each hex digit must become 4 bits.</p></details>
+  </section>
+
+  <section class="panel task" data-sec="a5d" data-tip="Find the code in the ASCII table. Change it into 8-bit binary. Then split it into 2 groups of 4 to get the hex.">
+    <h3><span class="q">D.</span> Letters, binary and hex</h3>
+    <ol class="howto">
+      <li><span>Find the letter’s code in the ASCII table (<b>Reference</b> button).</span></li>
+      <li><span>Change the code into 8-bit binary.</span></li>
+      <li><span>Split the binary into 2 groups of 4. Change each group into hex.</span></li>
+    </ol>
+    <p>The first row is done for you.</p>
+    <div class="tbl"><table><thead><tr><th>Letter</th><th>ASCII code</th><th>8-bit binary</th><th>Hex</th></tr></thead><tbody id="t-a5d"></tbody></table></div>
+  </section>
+</section>
+
+<!-- ============ ACTIVITY 6 ============ -->
+<section class="stage" data-title="Activity 6 · Exit questions" data-short="Exit">
+  <div class="stage-head"><h2>Activity 6 · Exit questions</h2><span class="chip">Last 10 minutes</span></div>
+  <div class="panel">
+    <p>Answer in your own words. Give an example if you can. Use the <b>Tap to start</b> buttons if you need help to begin.</p>
+    <div id="exitQs"></div>
+  </div>
+  <div class="panel">
+    <h3>5. How confident do you feel?</h3>
+    <div class="tbl"><table class="conf"><thead><tr><th>Skill</th><th class="c">😀 I can do this</th><th class="c">🤔 I need more practice</th></tr></thead><tbody id="t-conf"></tbody></table></div>
+    <label class="inl" for="next1">One thing I want my teacher to explain next lesson</label>
+    <textarea class="f" id="next1" data-id="next1" data-label="One thing I would like explained next lesson" style="min-height:70px"></textarea>
+  </div>
+  <div class="panel handin">
+    <h3>Save your work in OneNote</h3>
+    <ol class="howto">
+      <li><span>Press <b>Copy my answers</b>.</span></li>
+      <li><span>Press <b>Copy</b>.</span></li>
+      <li><span>Open today’s page in OneNote and paste.</span></li>
+    </ol>
+    <div class="actions"><button type="button" class="btn" data-summary>Copy my answers</button></div>
+    <p class="muted" style="margin:10px 0 0">Finished early? Try the <b>⭐ Final mission</b>.</p>
+  </div>
+</section>
+
+<!-- ============ MISSION ============ -->
+<section class="stage" data-title="Final mission" data-short="⭐ Final mission">
+  <div class="stage-head"><h2>⭐ Final mission</h2><span class="chip star">If you finish early</span></div>
+  <section class="panel task" data-sec="m1" data-tip="Change each hex digit into 4 bits and put them together. Add the place values to get denary. Then find the letter.">
+    <p>A secret message has arrived in hex:</p>
+    <div class="chain"><span>48 45 4C 4C 4F</span></div>
+    <ol class="howto">
+      <li><span>Change each hex pair into 8-bit binary.</span></li>
+      <li><span>Change the binary into denary.</span></li>
+      <li><span>Find the letter in the ASCII table.</span></li>
+    </ol>
+    <div class="tbl"><table><thead><tr><th>Hex</th><th>8-bit binary</th><th style="width:120px">Denary</th><th style="width:90px">Letter</th></tr></thead><tbody id="t-m1"></tbody></table></div>
+    <label class="inl">The message says…</label>
+    <div id="slot-m1msg" style="max-width:300px"></div>
+  </section>
+
+  <div class="panel">
+    <h3>Make your own secret message in hex</h3>
+    <ol class="howto">
+      <li><span>Choose a word with <b>4 letters</b>.</span></li>
+      <li><span>Change each letter into hex. Write 4 pairs, like <code>43 4F 44 45</code>.</span></li>
+      <li><span>Press <b>Check my message</b>. Then show your working.</span></li>
+    </ol>
+    <div class="grid2">
+      <div><label class="inl" for="m2-word">My word (4 letters)</label><input class="f" id="m2-word" data-id="m2-word" data-label="Mission: my word" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase"></div>
+      <div><label class="inl" for="m2-hex">My message in hex</label><input class="f" id="m2-hex" data-id="m2-hex" data-label="Mission: my hex message" placeholder="43 4F 44 45" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"></div>
+    </div>
+    <div class="actions"><button type="button" class="btn" id="m2-check">Check my message</button><div class="fb" id="m2-fb" aria-live="polite"></div></div>
+    <label class="inl" for="m2-work">My working</label>
+    <textarea class="f" id="m2-work" data-id="m2-work" data-label="Mission: my worked solution" style="min-height:130px"></textarea>
+    <div class="starters" data-for="m2-work"><span>Tap to add a line:</span><button type="button">_ = __ = ____ ____ = __</button></div>
+    <p class="hint">Example line: C = 67 = 0100 0011 = 43</p>
+  </div>
+  <div class="panel handin">
+    <h3>Save your work in OneNote</h3>
+    <p>Copy all your answers, and paste them into OneNote.</p>
+    <div class="actions"><button type="button" class="btn" data-summary>Copy my answers</button></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  NPSedu · Your answers are saved on this iPad only. <button type="button" id="resetAll">Clear all my answers</button>
+</footer>
+
+<div class="fab">
+  <button type="button" class="ref" id="openRef">📖 Reference</button>
+  <button type="button" class="stuck" id="openStuck">🆘 I’m stuck</button>
+</div>
+
+<dialog id="dlgRef" aria-labelledby="refTitle">
+  <div class="dlg-head"><h2 id="refTitle">Reference</h2><button type="button" class="x" data-close>Close</button></div>
+  <div class="dlg-body">
+    <h3 style="font-size:18px">Place values</h3>
+    <div class="tbl"><table class="pv"><thead><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead></table></div>
+    <h3 style="font-size:18px;margin-top:14px">ASCII codes</h3>
+    <div class="ascii" data-ascii></div>
+    <p class="muted">Space = 32</p>
+    <h3 style="font-size:18px;margin-top:14px">Hex key</h3>
+    <div class="hexkey" data-hexkey></div>
+  </div>
+</dialog>
+
+<dialog id="dlgStuck" aria-labelledby="stuckTitle">
+  <div class="dlg-head"><h2 id="stuckTitle">🆘 If you are stuck</h2><button type="button" class="x" data-close>Close</button></div>
+  <div class="dlg-body">
+    <ol class="howto">
+      <li><span>Press <b>🔊 Listen</b> to hear the instructions again.</span></li>
+      <li><span>Look at the <b>example</b> again.</span></li>
+      <li><span>Use the place values: <b>128 64 32 16 8 4 2 1</b>. For hex, use <b>8 4 2 1</b>.</span></li>
+      <li><span>Press <b>💡 Highlight the 1s</b> if you see that button.</span></li>
+      <li><span>Still stuck after 2 minutes? Type <b>?</b> in the box and go to the next question. Come back later.</span></li>
+    </ol>
+    <div class="note">If you press <b>Check answers</b> 3 times, a <b>Show the answers</b> button appears. Use it to learn from your mistakes.</div>
+  </div>
+</dialog>
+
+<dialog id="dlgSum" aria-labelledby="sumTitle">
+  <div class="dlg-head"><h2 id="sumTitle">My answers</h2><button type="button" class="x" data-close>Close</button></div>
+  <div class="dlg-body">
+    <p id="sumMsg">Press <b>Copy</b>. Then paste into OneNote.</p>
+    <textarea class="f" id="sumText" readonly style="min-height:280px;font-family:var(--mono);font-size:13px"></textarea>
+    <div class="actions"><button type="button" class="btn" id="sumCopy">Copy</button><button type="button" class="btn alt" id="sumDl">Save as a file</button></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='npsedu-text-numbers-v1';
+const PV=[128,64,32,16,8,4,2,1];
+const bin8=n=>n.toString(2).padStart(8,'0');
+const nib=n=>n.toString(2).padStart(4,'0');
+const hex2=n=>n.toString(16).toUpperCase().padStart(2,'0');
+const sp=b=>b.slice(0,4)+' '+b.slice(4);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let S={v:{},bits:{},correct:{},checks:{},revealed:{},stage:0,word:'',timer:{el:0,since:null}};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==='object')S=Object.assign(S,j)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- builders ---------- */
+function inp(id,o={}){
+  const k=o.kind||'free', num=(k==='int'||k==='bin');
+  const ans=o.ans!==undefined?` data-ans="${esc(o.ans)}" data-kind="${k}"`:'';
+  return `<input class="f ${o.cls||''}" id="${id}" data-id="${id}"${ans} data-label="${esc(o.label)}" aria-label="${esc(o.label)}" inputmode="${num?'numeric':'text'}" autocomplete="off" autocorrect="off" autocapitalize="${num?'off':'characters'}" spellcheck="false" placeholder="${esc(o.ph||'')}"${o.max?` maxlength="${o.max}"`:''}>`;
+}
+function bitsHTML(n){const pv=n===4?[8,4,2,1]:PV;return pv.map((p,i)=>`<button type="button" class="bit" data-i="${i}" aria-pressed="false" aria-label="${p} column, now 0"><small>${p}</small><b>0</b></button>`).join('')}
+function bitsGroup(id,ans,label){return `<div class="bits" data-id="${id}" data-ans="${ans}" data-kind="bits" data-label="${esc(label)}" role="group" aria-label="${esc(label)}">${bitsHTML(8)}</div><div class="rowmsg" data-for="${id}"></div>`}
+/* byte with place values above each digit; split=true shows two groups of 4 using 8 4 2 1 */
+function byteView(b,split){
+  const pv=split?[8,4,2,1,8,4,2,1]:PV;
+  return `<span class="byte" aria-label="${b}">${[...b].map((d,i)=>(split&&i===4?'<span class="gap"></span>':'')+`<span class="${d==='1'?'one':''}"><small>${pv[i]}</small>${d}</span>`).join('')}</span>`;
+}
+const put=(id,html)=>{$('#'+id).innerHTML=html};
+
+/* Activity 1 */
+put('t-a1a',[13,36,65,82].map((n,i)=>`<tr><td>${byteView(bin8(n))}</td><td>${inp('a1a-w'+i,{cls:'work',label:`1A ${bin8(n)} working`,ph:'… + … + …'})}</td><td>${inp('a1a-'+i,{ans:n,kind:'int',label:`1A ${bin8(n)} in denary`})}</td></tr>`).join(''));
+put('t-a1b',[18,35,72].map((n,i)=>`<tr><th class="big">${n}</th><td>${bitsGroup('a1b-'+i,bin8(n),`1B ${n} in binary`)}</td></tr>`).join(''));
+
+/* Activity 2 */
+put('slot-a2m',inp('a2-m',{ans:77,kind:'int',label:'2.2 ASCII code for M'}));
+$('#a2-byte').outerHTML=byteView('01000010');
+put('slot-a2q3',`<div class="grid2" style="max-width:420px"><div><label class="inl" for="a2-d">Denary</label>${inp('a2-d',{ans:66,kind:'int',label:'2.3 01000010 in denary'})}</div><div><label class="inl" for="a2-l">Letter</label>${inp('a2-l',{ans:'B',kind:'letter',label:'2.3 Letter',max:1})}</div></div>
+<label class="inl" for="a2-w">Working <span class="opt">(optional)</span></label>${inp('a2-w',{cls:'work',label:'2.3 Working',ph:'… + … = …'})}`);
+const asciiHTML=Array.from({length:26},(_,i)=>`<div><b>${String.fromCharCode(65+i)}</b><span>${65+i}</span></div>`).join('');
+$$('[data-ascii]').forEach(el=>el.innerHTML=asciiHTML);
+const hexHTML=Array.from({length:16},(_,i)=>`<div class="${i>9?'letter':''}"><b>${i.toString(16).toUpperCase()}</b>${i}<br>${nib(i)}</div>`).join('');
+$$('[data-hexkey]').forEach(el=>el.innerHTML=hexHTML);
+
+/* Activity 3 */
+const MSG='CODE BREAKER';
+put('t-a3a',[...MSG].map((c,i)=>c===' '?`<tr class="break"><td colspan="3">— new word —</td></tr>`:
+ `<tr><td>${byteView(bin8(c.charCodeAt(0)))}</td><td>${inp('a3a-d'+i,{ans:c.charCodeAt(0),kind:'int',label:`3A ${bin8(c.charCodeAt(0))} denary`})}</td><td>${inp('a3a-l'+i,{ans:c,kind:'letter',label:`3A ${bin8(c.charCodeAt(0))} letter`,max:1})}</td></tr>`).join(''));
+put('slot-a3amsg',`<div style="max-width:320px">${inp('a3a-msg',{ans:MSG,kind:'text',label:'3A The message says'})}</div>`);
+put('hwChars',[...'HELLO WORLD'].map(c=>c===' '?'<span class="sp">space</span>':`<span>${c}</span>`).join(''));
+put('slot-a3d',`<div><label class="inl" for="a3d-bytes">Bytes</label>${inp('a3d-bytes',{ans:11,kind:'int',label:'3D Bytes'})}</div><div><label class="inl" for="a3d-bits">Bits</label>${inp('a3d-bits',{ans:88,kind:'int',label:'3D Bits'})}</div>`);
+function renderEnc(){
+  const w=S.word;
+  if(!w){put('t-a3b','<tr><td colspan="3" class="muted">Type your word above. Then press <b>Make my table</b>.</td></tr>');return}
+  put('t-a3b',[...w].map((c,i)=>{const n=c.charCodeAt(0);return `<tr><th class="big">${c}</th><td>${inp('a3b-d'+i,{ans:n,kind:'int',label:`3B ${c} ASCII code`})}</td><td>${inp('a3b-b'+i,{ans:bin8(n),kind:'bin',label:`3B ${c} 8-bit binary`,ph:'010_____'})}</td></tr>`}).join(''));
+}
+
+/* Activity 4 & 5A */
+function hexRows(pre,tag,nums){return nums.map((n,i)=>`<tr><td>${byteView(bin8(n),true)}</td><td>${inp(`${pre}-l${i}`,{ans:n>>4,kind:'int',label:`${tag} ${sp(bin8(n))} left group`})}</td><td>${inp(`${pre}-r${i}`,{ans:n&15,kind:'int',label:`${tag} ${sp(bin8(n))} right group`})}</td><td>${inp(`${pre}-h${i}`,{ans:hex2(n),kind:'hex',label:`${tag} ${sp(bin8(n))} hex`,max:3})}</td></tr>`).join('')}
+put('t-a4',hexRows('a4','4',[0x2A,0x4F,0xB3]));
+put('t-a5a',hexRows('a5a','5A',[0x1C,0x72,0xA5,0xF0]));
+put('t-a5b',[0x24,0x5A,0xC3,0xFF].map((n,i)=>`<tr><th class="big">${hex2(n)}</th><td>${inp('a5b-1'+i,{ans:nib(n>>4),kind:'bin',label:`5B ${hex2(n)} first digit`,ph:'4 bits',max:4})}</td><td>${inp('a5b-2'+i,{ans:nib(n&15),kind:'bin',label:`5B ${hex2(n)} second digit`,ph:'4 bits',max:4})}</td><td>${inp('a5b-f'+i,{ans:bin8(n),kind:'bin',label:`5B ${hex2(n)} full 8 bits`,ph:'8 bits'})}</td></tr>`).join(''));
+put('slot-a5cm1',inp('a5c-m1',{ans:'11',kind:'hex',label:'5C Mistake 1 correct hex',max:3}));
+put('t-a5d',`<tr><th class="big">A</th><td><code>65</code></td><td><code>0100 0001</code></td><td><code>41</code></td></tr>`+[...'HIT'].map((c,i)=>{const n=c.charCodeAt(0);return `<tr><th class="big">${c}</th><td>${inp('a5d-d'+i,{ans:n,kind:'int',label:`5D ${c} code`})}</td><td>${inp('a5d-b'+i,{ans:bin8(n),kind:'bin',label:`5D ${c} binary`,ph:'8 bits'})}</td><td>${inp('a5d-h'+i,{ans:hex2(n),kind:'hex',label:`5D ${c} hex`,max:3})}</td></tr>`}).join(''));
+
+/* Activity 6 */
+const EXIT=[
+ ['How does ASCII help a computer store a letter?','Each letter has a number code in ASCII. For example, A = 65. The computer stores the number in binary: 01000001.',['In ASCII, each letter has…','For example, A = …','The computer stores…'],['code','number','binary','letter']],
+ ['Why might a person like hex more than binary?','Hex is much shorter. One byte is 2 hex digits instead of 8 bits. So it is easier to read and copy without mistakes.',['Hex is shorter because…','It is easier to…'],['shorter','read','copy','mistakes','digits']],
+ ['How many bits are in one hex digit? How many hex digits make one byte?','One hex digit is 4 bits. Two hex digits make one byte (8 bits).',['One hex digit is ___ bits.','___ hex digits make one byte.'],[]],
+ ['⭐ Challenge: A byte is 0100 0001. How can it mean the number 65 or the letter A?','The bits are the same. If the program uses it as a number, 64 + 1 = 65. If the program uses it as text, it looks up 65 in ASCII and shows A. It depends on how the program uses the byte.',['As a number, 0100 0001 = …','As text, the computer looks up…','It depends on…'],['number','text','ASCII','program']]
+];
+put('exitQs',EXIT.map((q,i)=>`<label class="inl" for="exit${i}" style="margin-top:${i?26:4}px">${i+1}. ${esc(q[0])}</label><textarea class="f" id="exit${i}" data-id="exit${i}" data-label="Exit ${i+1}. ${esc(q[0])}"></textarea>
+<div class="starters" data-for="exit${i}"><span>Tap to start:</span>${q[2].map(s=>`<button type="button">${esc(s)}</button>`).join('')}</div>
+${q[3].length?`<div class="wordbank">Word bank: ${q[3].map(w=>`<b>${w}</b>`).join('')}</div>`:''}
+<details class="model" data-for="exit${i}" hidden><summary>Compare with a model answer</summary><p>${esc(q[1])}</p></details>`).join('')+`<p class="hint" style="margin-top:16px">Write your answer first. A model answer appears after you write a sentence.</p>`);
+put('t-conf',['Change binary into denary','Use ASCII to decode letters','Change binary into hex','Change hex into binary'].map((s,i)=>`<tr class="conf-row" data-label="Confidence: ${s}"><td>${s}</td><td><input type="radio" name="conf${i}" value="I can do this" aria-label="${s}: I can do this"></td><td><input type="radio" name="conf${i}" value="I need more practice" aria-label="${s}: I need more practice"></td></tr>`).join(''));
+
+/* Mission */
+put('t-m1',[0x48,0x45,0x4C,0x4C,0x4F].map((n,i)=>`<tr><th class="big">${hex2(n)}</th><td>${inp('m1-b'+i,{ans:bin8(n),kind:'bin',label:`Mission ${hex2(n)} binary`,ph:'8 bits'})}</td><td>${inp('m1-d'+i,{ans:n,kind:'int',label:`Mission ${hex2(n)} denary`})}</td><td>${inp('m1-l'+i,{ans:String.fromCharCode(n),kind:'letter',label:`Mission ${hex2(n)} letter`,max:1})}</td></tr>`).join(''));
+put('slot-m1msg',inp('m1-msg',{ans:'HELLO',kind:'text',label:'Mission: the message says'}));
+
+/* add check rows to every task section */
+$$('.task').forEach(sec=>{
+  const d=document.createElement('div');d.className='actions';
+  d.innerHTML=`<button type="button" class="btn" data-check>✅ Check answers</button>${sec.hasAttribute('data-hl')?'<button type="button" class="btn hl" data-hlbtn aria-pressed="false">💡 Highlight the 1s</button>':''}<button type="button" class="btn alt" data-cpbtn hidden>Show checkpoint</button><button type="button" class="btn alt" data-reveal hidden>Show the answers</button><div class="fb" aria-live="polite"></div>`;
+  sec.appendChild(d);
+  if(sec.dataset.cp){const c=document.createElement('div');c.className='cp';c.hidden=true;c.innerHTML='<b>Checkpoint.</b> '+sec.dataset.cp;sec.appendChild(c)}
+});
+/* keep binary, codes and tables out of browser translation */
+$$('code,.byte,.bits,.chain,.ascii,.hexkey,.chars,.pv').forEach(e=>e.setAttribute('translate','no'));
+
+/* ---------- read aloud ---------- */
+const canSpeak='speechSynthesis' in window;
+let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>v.lang==='en-GB'&&/Daniel|Kate|Serena|Martha|Arthur/i.test(v.name))||vs.find(v=>v.lang==='en-GB')||vs.find(v=>/^en/.test(v.lang))||null}
+if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function sayText(panel){
+  const parts=$$('h2,h3,p,li,.chain,.kw div,.key,.note,.lbl',panel).filter(e=>{
+    if(e.closest('.actions,details,.starters,.wordbank,.tbl,[hidden],.say,.fb'))return false;
+    if(e.parentElement.closest('li,.kw div,.key,.note'))return false;
+    return true;
+  }).map(e=>e.textContent);
+  return parts.join('. ').replace(/\s+/g,' ')
+    .replace(/\b[01]{4,}\b/g,m=>m.split('').join(' '))
+    .replace(/→/g,' becomes ').replace(/ = /g,' equals ').replace(/ \+ /g,' plus ').replace(/ − /g,' take away ').replace(/ × /g,' times ')
+    .replace(/(\d)–(\d)/g,'$1 to $2').replace(/…/g,' ').replace(/[🔢🕵️⚡🔊✏️✅🟩🆘💾💡⭐😀🤔📖]/gu,'').replace(/\.\s*\./g,'.');
+}
+let speakingBtn=null;
+function stopSpeak(){if(canSpeak)speechSynthesis.cancel();if(speakingBtn){speakingBtn.classList.remove('on');speakingBtn.textContent='🔊 Listen'}speakingBtn=null}
+if(canSpeak){
+  $$('.panel').forEach(p=>{const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊 Listen';b.setAttribute('aria-label','Read this section aloud');p.prepend(b)});
+}
+
+/* ---------- values ---------- */
+function setBits(g,str){$$('.bit',g).forEach((b,i)=>{const on=str[i]==='1';b.setAttribute('aria-pressed',on);b.querySelector('b').textContent=on?'1':'0';b.setAttribute('aria-label',`${b.querySelector('small').textContent} column, now ${on?1:0}`)})}
+function getBits(g){return $$('.bit',g).map(b=>b.getAttribute('aria-pressed')==='true'?'1':'0').join('')}
+function val(f){
+  if(f.classList.contains('bits'))return S.bits[f.dataset.id]===undefined?'':S.bits[f.dataset.id];
+  if(f.matches('.radios,.conf-row')){const r=$('input:checked',f);return r?r.value:''}
+  return f.value||'';
+}
+function norm(k,v){
+  v=String(v||'').trim();
+  if(k==='int'||k==='bin'||k==='bits')return v.replace(/\s+/g,'');
+  if(k==='hex')return v.replace(/\s+/g,'').replace(/^0x/i,'').toUpperCase();
+  if(k==='letter')return v.toUpperCase();
+  if(k==='text')return v.toUpperCase().replace(/\s+/g,' ');
+  return v;
+}
+function isRight(f){
+  const k=f.dataset.kind,a=norm(k,f.dataset.ans),v=norm(k,val(f));
+  if(k==='int')return /^\d+$/.test(v)&&Number(v)===Number(a);
+  return v!==''&&v===a;
+}
+function fmtAns(f){const k=f.dataset.kind,a=f.dataset.ans;return (k==='bits'||(k==='bin'&&a.length===8))?sp(a):a}
+function bitsMsg(g){
+  const m=$(`.rowmsg[data-for="${g.dataset.id}"]`);if(!m)return;
+  const v=S.bits[g.dataset.id];
+  m.className='rowmsg';
+  m.textContent=v===undefined?'':`Your total so far: ${parseInt(v,2)}`;
+}
+
+/* ---------- checking ---------- */
+function checkSec(sec,count){
+  const id=sec.dataset.sec,fields=$$('[data-ans]',sec),fb=$('.fb',sec);
+  if(!fields.length){fb.className='fb';fb.textContent='Type your word and press Make my table first.';return}
+  let ok=0,blank=0;
+  fields.forEach(f=>{
+    const isBlank=norm(f.dataset.kind,val(f))==='';
+    const r=!isBlank&&isRight(f);
+    S.correct[f.dataset.id]=r;
+    f.classList.remove('ok','no');
+    if(!isBlank)f.classList.add(r?'ok':'no');
+    if(r)ok++; if(isBlank)blank++;
+    if(f.dataset.kind==='bits'){
+      const m=$(`.rowmsg[data-for="${f.dataset.id}"]`);
+      if(m&&!isBlank&&!r){m.className='rowmsg bad';m.textContent=`Your bits add up to ${parseInt(val(f),2)}. You need ${parseInt(f.dataset.ans,2)}.`}
+      else if(m&&r){m.className='rowmsg';m.textContent='✓ Correct'}
+    }
+  });
+  if(count)S.checks[id]=(S.checks[id]||0)+1;
+  const n=fields.length,wrong=n-ok-blank;
+  if(ok===n){fb.className='fb good';fb.innerHTML=`🎉 All ${n} correct. Well done!`}
+  else{fb.className='fb';fb.innerHTML=`<b>${ok} of ${n} correct.</b> ${blank?`${blank} ${blank===1?'box is':'boxes are'} empty. `:''}${wrong?`Look again at the <b>orange</b> ${wrong===1?'box':'boxes'}.`:''}<span class="tip">💡 ${sec.dataset.tip}</span>`}
+  const cpb=$('[data-cpbtn]',sec);if(cpb&&sec.dataset.cp)cpb.hidden=!(S.checks[id]>0)||!$('.cp',sec).hidden;
+  $('[data-reveal]',sec).hidden=!(S.checks[id]>=3&&ok<n)||!!S.revealed[id];
+  if(S.revealed[id])reveal(sec,false);
+  save();progress();
+}
+function reveal(sec,mark){
+  const id=sec.dataset.sec;
+  $$('.ans',sec).forEach(a=>a.remove());
+  $$('[data-ans]',sec).forEach(f=>{
+    if(isRight(f))return;
+    const s=document.createElement('span');s.className='ans';s.textContent='Answer: '+fmtAns(f);
+    if(f.dataset.kind==='bits'){const m=$(`.rowmsg[data-for="${f.dataset.id}"]`);m.textContent='';m.appendChild(s)}
+    else f.insertAdjacentElement('afterend',s);
+  });
+  if(mark){S.revealed[id]=true;save()}
+  $('[data-reveal]',sec).hidden=true;
+}
+
+/* ---------- progress & tabs ---------- */
+const stages=$$('.stage');
+$('#tabs').innerHTML=stages.map((s,i)=>`<button type="button" class="tab" data-go="${i}">${i<6?`<small>Activity ${i+1}</small>`:'<small>Extra</small>'}${esc(s.dataset.short)}<div class="pbar"><i></i></div></button>`).join('');
+stages.forEach((s,i)=>{
+  const nb=document.createElement('div');nb.className='nextbar';
+  nb.innerHTML=(i>0?`<button type="button" class="btn alt" data-go="${i-1}">← Back</button>`:'<span></span>')+(i<stages.length-1?`<button type="button" class="btn" data-go="${i+1}">Next: ${esc(stages[i+1].dataset.short)} →</button>`:'');
+  s.appendChild(nb);
+});
+function progress(){
+  stages.forEach((s,i)=>{
+    const f=$$('[data-ans]',s),ok=f.filter(x=>S.correct[x.dataset.id]).length;
+    $$('.tab')[i].querySelector('.pbar i').style.width=f.length?(ok/f.length*100)+'%':'0';
+  });
+}
+function go(i,scroll){
+  stopSpeak();
+  S.stage=Math.max(0,Math.min(stages.length-1,i));
+  stages.forEach((s,j)=>s.classList.toggle('on',j===S.stage));
+  $$('.tab').forEach((t,j)=>t.setAttribute('aria-current',j===S.stage));
+  $$('.tab')[S.stage].scrollIntoView({block:'nearest',inline:'nearest'});
+  if(scroll){const top=$('nav.tabs').offsetTop;if(window.scrollY>top)window.scrollTo({top,behavior:'smooth'})}
+  save();
+}
+
+/* ---------- explorers ---------- */
+function explorerOut(g){
+  const b=getBits(g),n=g.dataset.n==='4'?4:8,pv=n===4?[8,4,2,1]:PV;
+  const parts=pv.filter((p,i)=>b[i]==='1'),v=parts.reduce((a,c)=>a+c,0);
+  const out=$('#'+g.id+'out');
+  if(n===8)out.innerHTML=`${parts.length?parts.join(' + '):'0'} = <b>${v}</b>`;
+  else out.innerHTML=`${parts.length?parts.join(' + '):'0'} = ${v} → hex <b>${v.toString(16).toUpperCase()}</b>`;
+}
+$$('.explorer-bits').forEach(g=>{g.innerHTML=bitsHTML(g.dataset.n==='4'?4:8);explorerOut(g)});
+$('#exp8ex').onclick=()=>{setBits($('#exp8'),'00101010');explorerOut($('#exp8'))};
+$('#exp8clr').onclick=()=>{setBits($('#exp8'),'00000000');explorerOut($('#exp8'))};
+
+/* ---------- model answers ---------- */
+function updModel(t){const d=$(`details.model[data-for="${t.dataset.id}"]`);if(d)d.hidden=t.value.trim().length<20}
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.matches('input[data-id],textarea[data-id]')){S.v[t.dataset.id]=t.value;t.classList.remove('ok','no');updModel(t);save()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.type==='radio'){S.v[t.name]=t.value;const g=t.closest('.radios[data-ans]');if(g)g.classList.remove('ok','no');save()}
+});
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const bit=t.closest('.bit');
+  if(bit){
+    const g=bit.closest('.bits'),on=bit.getAttribute('aria-pressed')!=='true';
+    bit.setAttribute('aria-pressed',on);bit.querySelector('b').textContent=on?'1':'0';
+    bit.setAttribute('aria-label',`${bit.querySelector('small').textContent} column, now ${on?1:0}`);
+    if(g.classList.contains('explorer-bits'))explorerOut(g);
+    else{S.bits[g.dataset.id]=getBits(g);g.classList.remove('ok','no');bitsMsg(g);save()}
+    return;
+  }
+  const say=t.closest('.say');
+  if(say){
+    if(speakingBtn===say){stopSpeak();return}
+    stopSpeak();
+    const u=new SpeechSynthesisUtterance(sayText(say.parentElement));
+    u.lang='en-GB';u.rate=.85;if(voice)u.voice=voice;
+    u.onend=u.onerror=()=>{if(speakingBtn===say)stopSpeak()};
+    speakingBtn=say;say.classList.add('on');say.textContent='⏹ Stop';
+    speechSynthesis.speak(u);return;
+  }
+  const st=t.closest('.starters button');
+  if(st){
+    const ta=$('#'+st.parentElement.dataset.for),txt=st.textContent.replace(/…$/,' ');
+    ta.value=ta.value.trim()?ta.value.replace(/\s*$/,'')+(ta.value.trim().endsWith('.')||/\n$/.test(ta.value)?' ':'\n')+txt:txt;
+    ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();
+    try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(err){}
+    return;
+  }
+  const gb=t.closest('[data-go]');if(gb){go(+gb.dataset.go,true);return}
+  if(t.closest('[data-check]')){checkSec(t.closest('.task'),true);return}
+  const hb=t.closest('[data-hlbtn]');
+  if(hb){const sec=hb.closest('.task'),on=sec.classList.toggle('show-ones');hb.setAttribute('aria-pressed',on);hb.textContent=on?'💡 Hide highlights':'💡 Highlight the 1s';return}
+  if(t.closest('[data-cpbtn]')){const sec=t.closest('.task');$('.cp',sec).hidden=false;t.closest('[data-cpbtn]').hidden=true;return}
+  if(t.closest('[data-reveal]')){reveal(t.closest('.task'),true);return}
+  if(t.closest('[data-summary]')){openSummary();return}
+  if(t.closest('[data-close]')){t.closest('dialog').close();return}
+  if(t.tagName==='DIALOG'){t.close()}
+});
+
+/* encode-your-word */
+$('#a3b-make').onclick=()=>{
+  const w=($('#a3b-word').value||'').trim().toUpperCase(),msg=$('#a3b-msg');
+  if(!/^[A-Z]{5,8}$/.test(w)){msg.textContent='Use 5 to 8 letters (A to Z). No spaces.';return}
+  msg.textContent='';
+  if(w!==S.word){Object.keys(S.v).filter(k=>/^a3b-[db]\d/.test(k)).forEach(k=>delete S.v[k]);Object.keys(S.correct).filter(k=>/^a3b-[db]\d/.test(k)).forEach(k=>delete S.correct[k]);S.checks.a3b=0;S.revealed.a3b=false;$('.task[data-sec="a3b"] .fb').textContent='';$('.task[data-sec="a3b"] [data-reveal]').hidden=true}
+  S.word=w;$('#a3b-word').value=w;S.v['a3b-word']=w;renderEnc();save();progress();
+};
+
+/* hex worked example stepper */
+$('#hexNext').onclick=()=>{
+  const rows=$$('#hexSteps tbody tr'),next=rows.find(r=>r.hidden);
+  if(!next){rows.forEach((r,i)=>r.hidden=i>0);$('#hexNext').textContent='Next step';return}
+  next.hidden=false;
+  if(!rows.find(r=>r.hidden))$('#hexNext').textContent='Start again';
+};
+
+/* own hex message */
+$('#m2-check').onclick=()=>{
+  const fb=$('#m2-fb'),w=($('#m2-word').value||'').trim().toUpperCase();
+  const raw=($('#m2-hex').value||'').trim().toUpperCase();
+  fb.className='fb';
+  if(!/^[A-Z]{4}$/.test(w)){fb.textContent='First type a word with 4 letters (A to Z).';return}
+  let pairs=raw.split(/[\s,]+/).filter(Boolean);
+  if(pairs.length===1&&pairs[0].length===8)pairs=pairs[0].match(/../g);
+  if(pairs.length!==4){fb.textContent='Write 4 pairs of hex digits with spaces between them, like 43 4F 44 45.';return}
+  const bad=pairs.map((p,i)=>p===hex2(w.charCodeAt(i))?null:i).filter(x=>x!==null);
+  if(!bad.length){fb.className='fb good';fb.textContent=`🎉 Correct! ${pairs.join(' ')} spells ${w}. Now show your working below.`}
+  else fb.innerHTML=`<b>${4-bad.length} of 4 pairs correct.</b> Check ${bad.map(i=>`pair ${i+1} (${esc(pairs[i])}) for the letter ${w[i]}`).join(', ')}.<span class="tip">💡 Find the ASCII code. Change it into binary. Split it into 2 groups of 4.</span>`;
+};
+
+/* ---------- summary ---------- */
+function summary(){
+  const all=$$('main [data-ans]'),okN=all.filter(f=>S.correct[f.dataset.id]).length;
+  const L=['How computers store text and numbers: my answers',`Date: ${new Date().toLocaleDateString('en-GB')}`,`Correct answers: ${okN} of ${all.length}`,''];
+  stages.forEach(st=>{
+    L.push('=== '+st.dataset.title+' ===');
+    $$('[data-label]',st).forEach(f=>{
+      let v=val(f);
+      if(f.classList.contains('bits'))v=v?sp(v):'';
+      v=String(v).trim();
+      let mark='';
+      if(f.dataset.ans!==undefined){
+        const sec=f.closest('.task'),id=sec&&sec.dataset.sec;
+        if(v!==''&&S.checks[id])mark=S.correct[f.dataset.id]?'  ✓':'  ✗';
+        if(id&&S.revealed[id]&&!S.correct[f.dataset.id])mark+='  (answer shown)';
+      }
+      L.push(`${f.dataset.label}: ${v||'(blank)'}${mark}`);
+    });
+    L.push('');
+  });
+  return L.join('\n');
+}
+function openSummary(){stopSpeak();$('#sumText').value=summary();$('#sumMsg').innerHTML='Press <b>Copy</b>. Then paste into OneNote.';$('#dlgSum').showModal()}
+$('#sumCopy').onclick=async()=>{
+  const ta=$('#sumText');let ok=false;
+  try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){try{ta.select();ok=document.execCommand('copy')}catch(e2){}}
+  $('#sumMsg').innerHTML=ok?'✅ <b>Copied!</b> Now open OneNote and paste.':'Select all the text below and copy it.';
+};
+$('#sumDl').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#sumText').value],{type:'text/plain'}));a.download='text-and-numbers-answers.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$('#openRef').onclick=()=>$('#dlgRef').showModal();
+$('#openStuck').onclick=()=>$('#dlgStuck').showModal();
+$('#resetAll').onclick=()=>{if(confirm('Clear all your answers on this iPad? You cannot undo this.')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+
+/* ---------- lesson clock ---------- */
+const PLAN=[[1,10],[2,10],[3,20],[4,10],[5,20],[6,10]],TOTAL=80*60000;
+$('#segs').innerHTML=PLAN.map(p=>`<span style="flex:${p[1]}"></span>`).join('');
+$('#segLabels').innerHTML=PLAN.map(p=>`<span style="flex:${p[1]}">${p[0]===1?'Act 1':p[0]}</span>`).join('');
+const el=()=>S.timer.el+(S.timer.since?Date.now()-S.timer.since:0);
+function drawClock(){
+  const ms=el(),m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60;
+  $('#clockTime').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  $('#clockFill').style.width=Math.min(100,ms/TOTAL*100)+'%';
+  $('#clockBtn').textContent=S.timer.since?'Pause':(ms?'Carry on':'Start lesson');
+  if(!ms&&!S.timer.since)return;
+  let acc=0,cur=null;for(const p of PLAN){acc+=p[1];if(ms<acc*60000){cur=p;break}}
+  const now=$('#clockNow');
+  if(cur){const left=Math.ceil((acc*60000-ms)/60000);now.innerHTML=`You should be on <b>Activity ${cur[0]}</b> · ${left} min left`}
+  else now.innerHTML='<b>Time is up.</b> Copy your answers into OneNote.';
+}
+$('#clockBtn').onclick=()=>{if(S.timer.since){S.timer.el=el();S.timer.since=null}else S.timer.since=Date.now();save();drawClock()};
+setInterval(drawClock,1000);
+
+/* ---------- restore ---------- */
+renderEnc();
+$$('main input[data-id],main textarea[data-id]').forEach(f=>{if(S.v[f.dataset.id]!==undefined){f.value=S.v[f.dataset.id];updModel(f)}});
+$$('main .bits[data-id]').forEach(g=>{if(S.bits[g.dataset.id]){setBits(g,S.bits[g.dataset.id]);bitsMsg(g)}});
+$$('main input[type=radio]').forEach(r=>{if(S.v[r.name]===r.value)r.checked=true});
+$$('.task').forEach(sec=>{if(S.checks[sec.dataset.sec])checkSec(sec,false)});
+progress();drawClock();go(S.stage||0,false);
+})();
+</script>
+</body>
+</html>
