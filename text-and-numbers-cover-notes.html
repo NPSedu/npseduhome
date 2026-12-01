@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cover Teacher Guide — Binary, ASCII and Hex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* Printable two-part guide: page 1 = run the lesson, page 2 = help and answers. */
+:root{
+  --bg:#f4f6fb;--surface:#ffffff;--surface2:#f0f4fa;--ink:#14213d;--muted:#55627a;--line:#d8e0ec;
+  --accent:#0d7a6a;--accent-ink:#ffffff;--accent-soft:#dcf3ee;--hero:#13234a;
+  --note:#fff4d6;--note-line:#e0ae3a;--note-ink:#5a4100;
+  --body:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1628;--surface:#16213a;--surface2:#1c2946;--ink:#e9effc;--muted:#a9b6cf;--line:#2c3b5e;
+  --accent:#4fd1b9;--accent-ink:#072019;--accent-soft:#133a35;--hero:#0a1122;
+  --note:#352b12;--note-line:#a7832a;--note-ink:#ffe1a0;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1628;--surface:#16213a;--surface2:#1c2946;--ink:#e9effc;--muted:#a9b6cf;--line:#2c3b5e;
+  --accent:#4fd1b9;--accent-ink:#072019;--accent-soft:#133a35;--hero:#0a1122;
+  --note:#352b12;--note-line:#a7832a;--note-ink:#ffe1a0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--body)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
+header{background:var(--hero);color:#fff;padding:22px 0 18px;margin-bottom:18px}
+header .wrap{padding-bottom:0}
+.kicker{font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6fe3cc}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:6px 0 6px}
+header p{margin:0;color:#c3d0ea}
+.printbtn{float:right;background:#6fe3cc;color:#062019;border:0;border-radius:9px;padding:9px 16px;font:700 14px var(--body);cursor:pointer}
+h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+h2 .n{background:var(--accent);color:var(--accent-ink);border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}
+h3{font-size:16px;margin:14px 0 6px}
+p{margin:0 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;break-inside:avoid}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid .card{margin:0}
+ul,ol{margin:4px 0 8px;padding-left:20px}
+li{margin:3px 0}
+.note{background:var(--note);border-left:4px solid var(--note-line);color:var(--note-ink);border-radius:8px;padding:10px 14px;margin:10px 0}
+.script{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:8px 0;font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--surface2);font-weight:600}
+td.t{white-space:nowrap;font:700 14px var(--mono);color:var(--accent)}
+code,.mono{font-family:var(--mono);font-weight:500}
+.tick{list-style:none;padding-left:0}
+.tick li::before{content:"☐ ";font-size:17px}
+.pv{font:600 15px var(--mono);letter-spacing:.02em}
+.small{font-size:13px;color:var(--muted)}
+.page2{margin-top:26px}
+.sec-title{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+@media (max-width:640px){.printbtn{float:none;display:block;margin:12px 0 0}}
+@media print{
+  @page{size:A4;margin:12mm}
+  :root{--bg:#fff;--surface:#fff;--surface2:#f2f4f8;--ink:#000;--muted:#444;--line:#bbb;--accent:#0d6a5c;--accent-soft:#e6f4f0;--note:#fff6dc;--note-ink:#3d2c00;--hero:#fff}
+  body{font-size:11.5px;line-height:1.42}
+  header{background:none;color:#000;padding:0 0 6px;margin-bottom:8px;border-bottom:2px solid #000}
+  header p{color:#333}.kicker{color:#0d6a5c}
+  .printbtn{display:none}
+  .wrap{max-width:none;padding:0}
+  .card{padding:9px 11px;margin-bottom:8px;border-radius:8px}
+  .grid{gap:8px}
+  h2{font-size:15px}h2 .n{width:22px;height:22px;font-size:12px}
+  table{font-size:10.5px}th,td{padding:3px 5px}
+  .page2{break-before:page;margin-top:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <button class="printbtn" type="button" onclick="window.print()">Print this guide</button>
+    <div class="kicker">Cover teacher guide · Year 7 Computing · 80 minutes</div>
+    <h1>Binary, ASCII and Hex: independent lesson</h1>
+    <p>You do not need to know any computing to run this lesson. Students work through an interactive webpage on their iPads. The page explains each step, marks their answers and gives them hints.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="grid">
+  <div class="card">
+    <h2><span class="n">1</span>Before students arrive</h2>
+    <ul class="tick">
+      <li>Open the NPSedu website. Go to <b>Classroom apps → Binary, ASCII &amp; Hex</b>. The page is <code>text-and-numbers.html</code>.</li>
+      <li>Put the link somewhere students can tap it (Teams, the board or a QR code).</li>
+      <li>Check iPads are charged.</li>
+      <li>Students need <b>headphones</b> if they want to use the <b>🔊 Listen</b> button.</li>
+      <li>Students need today’s page in their <b>OneNote Class Notebook</b>. They will paste their answers there at the end.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2><span class="n">2</span>Your job today</h2>
+    <ul>
+      <li>Get everyone onto the page and press <b>Start lesson</b> together.</li>
+      <li>Give the time reminders (see the table below).</li>
+      <li>Encourage students to use the help on the page before they ask you.</li>
+      <li>Make sure everyone copies their answers into OneNote in the last 5 minutes.</li>
+    </ul>
+    <div class="note"><b>Important:</b> answers save on that iPad only. Students must use the <b>same iPad</b> all lesson and must <b>not</b> use a private browsing tab.</div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h2><span class="n">3</span>Start of the lesson: read this out (2 minutes)</h2>
+  <div class="script">“Today you are learning on your own with a webpage. Open the link and press <b>Start lesson</b>. Work through the activities in order, using the tabs at the top. Type your answer, then press <b>Check answers</b>. Green means correct. Orange means try again. If you get stuck, press <b>Listen</b>, look at the example, or press <b>I’m stuck</b>. Try for two minutes before you ask me. At the end you will copy your answers into OneNote.”</div>
+  <p class="small">Students learnt binary last lesson. ASCII (letter codes) and hexadecimal are new today.</p>
+</div>
+
+<div class="card">
+  <h2><span class="n">4</span>Timings and reminders</h2>
+  <p>The page has its own clock and shows students which activity they should be on. Give a spoken reminder at each time below as well.</p>
+  <table>
+    <thead><tr><th style="width:70px">Time</th><th>Students should be on…</th><th>Say</th></tr></thead>
+    <tbody>
+      <tr><td class="t">0 min</td><td><b>Activity 1</b> · Binary warm-up (10 min)</td><td>“Press Start lesson. Begin Activity 1.”</td></tr>
+      <tr><td class="t">10 min</td><td><b>Activity 2</b> · Letters in binary, ASCII (10 min)</td><td>“You should be starting Activity 2 now.”</td></tr>
+      <tr><td class="t">20 min</td><td><b>Activity 3</b> · Message decoder (20 min)</td><td>“Move on to Activity 3, the decoder.”</td></tr>
+      <tr><td class="t">40 min</td><td><b>Activity 4</b> · Meet hexadecimal (10 min)</td><td>“Halfway. Move on to Activity 4, hex.”</td></tr>
+      <tr><td class="t">50 min</td><td><b>Activity 5</b> · Hex challenges (20 min)</td><td>“Start Activity 5. Part C is a challenge, so it’s fine to skip it.”</td></tr>
+      <tr><td class="t">70 min</td><td><b>Activity 6</b> · Exit questions (10 min)</td><td>“Stop where you are and go to Activity 6.”</td></tr>
+      <tr><td class="t">75 min</td><td>Copy answers into OneNote</td><td>“Press Copy my answers, then paste into OneNote.”</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:6px">If students fall behind, they should still go to Activity 6 at 70 minutes. Students who finish early do the <b>⭐ Final mission</b>, then go back and fix any orange answers.</p>
+</div>
+
+<div class="card">
+  <h2><span class="n">5</span>End of the lesson</h2>
+  <ol>
+    <li>Students press <b>Copy my answers</b> (bottom of Activity 6), then <b>Copy</b>.</li>
+    <li>They open today’s page in OneNote and paste.</li>
+    <li>If copying doesn’t work, they press <b>Save as a file</b>, or take a screenshot of each activity.</li>
+  </ol>
+  <p class="small">The copied text shows ✓ or ✗ for each answer, and “(answer shown)” where a student used the Show the answers button. Students should not press “Clear all my answers” at the bottom of the page.</p>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page2">
+<div class="sec-title">Helping students</div>
+
+<div class="grid">
+  <div class="card">
+    <h2><span class="n">6</span>Help built into the page</h2>
+    <ul>
+      <li><b>🔊 Listen</b>: reads that section aloud.</li>
+      <li><b>Key words</b> boxes give simple meanings.</li>
+      <li><b>💡 Highlight the 1s</b>: shows which numbers to add.</li>
+      <li><b>Tap to start</b>: sentence starters for written answers.</li>
+      <li><b>📖 Reference</b>: ASCII table and hex key.</li>
+      <li><b>🆘 I’m stuck</b>: step-by-step help.</li>
+      <li><b>Show checkpoint</b>: shows the first answer after one check.</li>
+      <li><b>Show the answers</b>: appears after 3 checks. Students should try first.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2><span class="n">7</span>Supporting EAL and weaker readers</h2>
+    <ul>
+      <li>Point them to <b>🔊 Listen</b> first, with headphones.</li>
+      <li>Ask them to show you the example on the page and copy its steps.</li>
+      <li>For written answers, use <b>Tap to start</b> and the <b>Word bank</b>. One clear sentence is enough.</li>
+      <li>Safari’s <b>aA → Translate</b> can translate the instructions. Binary and codes stay unchanged.</li>
+      <li>Activities 1 to 4 and 6 are the core work. Activity 5C and the Final mission are stretch tasks.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h2><span class="n">8</span>The maths in 60 seconds (in case a student asks)</h2>
+  <h3>Binary → denary (normal numbers)</h3>
+  <p>Each column has a value: <span class="pv">128 64 32 16 8 4 2 1</span>. Add the values that have a <b>1</b> under them.<br>
+  Example: <code>00101010</code> → 32 + 8 + 2 = <b>42</b>.</p>
+  <h3>Denary → binary</h3>
+  <p>Start at 128. If it fits into the number, write 1 and subtract it. If not, write 0. Repeat for each column.</p>
+  <h3>ASCII</h3>
+  <p>Every letter has a number code. A = 65, B = 66 … Z = 90. Space = 32. The table is on the page.</p>
+  <h3>Hexadecimal (hex)</h3>
+  <p>Split the 8 bits into two groups of 4. Work out each group using <span class="pv">8 4 2 1</span>. Numbers 10 to 15 become letters: <b>A=10, B=11, C=12, D=13, E=14, F=15</b>.<br>
+  Example: <code>0110 1101</code> → 6 and 13 → <b>6D</b>.</p>
+</div>
+
+<div class="card">
+  <h2><span class="n">9</span>Common problems</h2>
+  <table>
+    <thead><tr><th style="width:38%">Problem</th><th>What to say or do</th></tr></thead>
+    <tbody>
+      <tr><td>“I don’t get it.”</td><td>“Press Listen. Then show me the example and tell me the first step.”</td></tr>
+      <tr><td>Binary answer is wrong</td><td>“Press 💡 Highlight the 1s. Add only the numbers above the 1s.”</td></tr>
+      <tr><td>Hex answer like <code>613</code> or <code>2</code></td><td>“Each group of 4 makes <b>one</b> hex digit. 13 is D. Don’t add the groups together.”</td></tr>
+      <tr><td>Hex → binary answer too short</td><td>“Each hex digit must be exactly <b>4</b> bits. Add 0s at the front, like 0010.”</td></tr>
+      <tr><td>Listen button is silent</td><td>Check the volume and the silent switch, and that headphones are connected. If it still won’t work, the student reads the text or works with a partner.</td></tr>
+      <tr><td>Answers have disappeared</td><td>They changed iPad, used a private tab, or cleared Safari. Ask them to carry on from where they are. Don’t redo old work.</td></tr>
+      <tr><td>Page won’t load</td><td>Check Wi-Fi. If it still fails, they share a working iPad with a partner and both write their answers in OneNote.</td></tr>
+      <tr><td>A student finishes very early</td><td>Final mission, then make their own secret message for a partner to decode.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="n">10</span>Answer key</h2>
+  <p class="small">The page marks these itself. Use this only to check or to help a student who is stuck.</p>
+  <table>
+    <thead><tr><th style="width:90px">Activity</th><th>Answers</th></tr></thead>
+    <tbody>
+      <tr><td>1A</td><td>13 · 36 · 65 · 82</td></tr>
+      <tr><td>1B</td><td>18 = <code>00010010</code> · 35 = <code>00100011</code> · 72 = <code>01001000</code></td></tr>
+      <tr><td>2</td><td>1. A character set gives every character its own number code. · 2. M = 77 · 3. <code>01000010</code> = 66 = <b>B</b></td></tr>
+      <tr><td>3A</td><td>67 C · 79 O · 68 D · 69 E / 66 B · 82 R · 69 E · 65 A · 75 K · 69 E · 82 R → <b>CODE BREAKER</b></td></tr>
+      <tr><td>3B, 3C</td><td>Each student chooses their own word, and the page checks it. Every capital letter’s binary starts <code>010</code>.</td></tr>
+      <tr><td>3D</td><td>11 bytes · 88 bits</td></tr>
+      <tr><td>4</td><td><code>0010 1010</code> = 2, 10 → <b>2A</b> · <code>0100 1111</code> = 4, 15 → <b>4F</b> · <code>1011 0011</code> = 11, 3 → <b>B3</b></td></tr>
+      <tr><td>5A</td><td><b>1C</b> (1, 12) · <b>72</b> (7, 2) · <b>A5</b> (10, 5) · <b>F0</b> (15, 0)</td></tr>
+      <tr><td>5B</td><td>24 = <code>0010 0100</code> · 5A = <code>0101 1010</code> · C3 = <code>1100 0011</code> · FF = <code>1111 1111</code></td></tr>
+      <tr><td>5C ⭐</td><td>Mistake 1: correct hex is <b>11</b>, because each group of 4 makes its own digit. Mistake 2: <b>Ana</b> is correct, because A = 1010 and 3 = 0011.</td></tr>
+      <tr><td>5D</td><td>H = 72 = <code>01001000</code> = <b>48</b> · I = 73 = <code>01001001</code> = <b>49</b> · T = 84 = <code>01010100</code> = <b>54</b></td></tr>
+      <tr><td>6</td><td>3. One hex digit = 4 bits. Two hex digits = 1 byte. Other answers are in students’ own words.</td></tr>
+      <tr><td>Mission ⭐</td><td>48 = <code>01001000</code> = 72 = H · 45 = <code>01000101</code> = 69 = E · 4C = <code>01001100</code> = 76 = L · 4C = L · 4F = <code>01001111</code> = 79 = O → <b>HELLO</b></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="small">Thank you for covering this lesson. Please leave a note about any students who struggled or did not finish.</p>
+</div>
+</main>
+</body>
+</html>
