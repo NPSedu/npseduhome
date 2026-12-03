@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>The River Club Food Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shojumaru&family=Krona+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+  <style>
+    :root {
+      --coral: #f0705e;
+      --gold: #f5c76b;
+      --tan: #d1a46a;
+      --pool-deep: #12a3b4;
+      --navy: #2e4560;
+      --night: #1f3047;
+      --cream: #ede4d3;
+      --paper: #fbf6ec;
+      --muted: #6b7a88;
+      --line: #d9ccb4;
+      --display: 'Shojumaru', 'Outfit', serif;
+      --wide: 'Krona One', 'Outfit', sans-serif;
+      --tribal-cream: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='18' viewBox='0 0 56 18'%3E%3Cg fill='none' stroke='%23ede4d3' stroke-width='2.4' stroke-linecap='square'%3E%3Cpath d='M3 14l7-9 7 9M7 14l3-4 3 4'/%3E%3Cpath d='M23 4l8 10M28 4l8 10'/%3E%3C/g%3E%3Crect x='42' y='4' width='3.5' height='10' fill='%23ede4d3'/%3E%3Crect x='48' y='4' width='3.5' height='10' fill='%23ede4d3'/%3E%3C/svg%3E");
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Outfit', system-ui, sans-serif; color: var(--navy);
+      background: var(--cream); line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+    header { background: var(--navy); color: var(--paper); padding: 22px 0 0; }
+    header .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .back {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--paper);
+      font-family: var(--wide); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase;
+      border: 2px solid rgba(251,246,236,.5); border-radius: 999px; padding: 8px 14px;
+    }
+    .back:hover { background: rgba(251,246,236,.12); }
+    h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 7vw, 3rem); margin: 26px 0 6px; line-height: 1.1; }
+    .sub { margin: 0; opacity: .85; }
+    .note-top {
+      display: inline-block; margin: 16px 0 24px; background: var(--gold); color: var(--navy);
+      border-radius: 14px; padding: 10px 14px; font-size: .92rem; font-weight: 500;
+    }
+    .tribal { height: 18px; background: var(--tribal-cream) repeat-x center / auto 18px; }
+    main { padding: 34px 0 50px; }
+    .cols { columns: 2 340px; column-gap: 22px; }
+    .cat {
+      break-inside: avoid; background: var(--paper); border: 3px solid var(--navy); box-shadow: 6px 6px 0 var(--navy);
+      border-radius: 20px; padding: 18px 20px 10px; margin: 0 0 24px;
+    }
+    .cat h2 {
+      font-family: var(--display); font-weight: 400; font-size: 1.5rem; margin: 0 0 6px;
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .cat h2 span { font-family: var(--wide); font-size: .58rem; letter-spacing: .12em; color: var(--tan); text-transform: uppercase; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 2px dashed var(--line); }
+    li:first-child { border-top: none; }
+    .item { flex: 1; min-width: 0; font-weight: 600; }
+    .item small { display: block; font-weight: 400; color: var(--muted); font-size: .86rem; }
+    .price { font-family: var(--display); font-size: 1.1rem; white-space: nowrap; }
+    .price::after { content: "฿"; font-family: 'Outfit', sans-serif; font-size: .8rem; margin-left: 2px; color: var(--muted); }
+    .foot { text-align: center; color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+    .foot a { color: var(--pool-deep); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <a class="back" href="./#drinks">← Back to the invite</a>
+      </div>
+      <h1>Food menu</h1>
+      <p class="sub">The River Club · All-day dining &amp; grill</p>
+      <p class="note-top">Nicole is going to order pizzas and some fries for everyone at 12:30pm. For anything extra, please start your own bill.</p>
+    </div>
+    <div class="tribal"></div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="cols">
+        <section class="cat">
+          <h2>Burgers</h2>
+          <ul>
+            <li><span class="item">Wagyu Cheese</span><span class="price">360</span></li>
+            <li><span class="item">Lava Cheese</span><span class="price">350</span></li>
+            <li><span class="item">Crispy Fish</span><span class="price">330</span></li>
+            <li><span class="item">Double Smash</span><span class="price">290</span></li>
+            <li><span class="item">Kurobuta Cheese<small>Pork</small></span><span class="price">250</span></li>
+            <li><span class="item">Spicy Chicken</span><span class="price">220</span></li>
+          </ul>
+        </section>
+
+        <section class="cat">
+          <h2>Rice</h2>
+          <ul>
+            <li><span class="item">Kaprao Wagyu<small>Holy basil stir-fry with rice</small></span><span class="price">240</span></li>
+            <li><span class="item">Kaprao Kurobuta<small>Minced pork, holy basil, rice</small></span><span class="price">190</span></li>
+            <li><span class="item">Chicken Kaprao<small>Minced chicken, holy basil, rice</small></span><span class="price">170</span></li>
+          </ul>
+        </section>
+
+        <section class="cat">
+          <h2>Steak</h2>
+          <ul>
+            <li><span class="item">Ribeye</span><span class="price">520</span></li>
+            <li><span class="item">Striploin</span><span class="price">470</span></li>
+            <li><span class="item">Bavette</span><span class="price">300</span></li>
+            <li><span class="item">Flank</span><span class="price">290</span></li>
+            <li><span class="item">Fish and Chips</span><span class="price">320</span></li>
+          </ul>
+        </section>
+
+        <section class="cat">
+          <h2>Pizza</h2>
+          <ul>
+            <li><span class="item">Mushroom Truffle</span><span class="price">420</span></li>
+            <li><span class="item">Tom-Yum-Goong</span><span class="price">350</span></li>
+            <li><span class="item">Double Pepperoni</span><span class="price">350</span></li>
+            <li><span class="item">Ham Cheese</span><span class="price">350</span></li>
+            <li><span class="item">Margherita</span><span class="price">290</span></li>
+          </ul>
+        </section>
+
+        <section class="cat">
+          <h2>Pasta</h2>
+          <ul>
+            <li><span class="item">Ebiko Cream Sauce<small>Shrimp roe cream</small></span><span class="price">350</span></li>
+            <li><span class="item">Vongole</span><span class="price">320</span></li>
+            <li><span class="item">Italian Carbonara</span><span class="price">320</span></li>
+            <li><span class="item">Spicy Garlic Bacon</span><span class="price">290</span></li>
+            <li><span class="item">Bolognese</span><span class="price">290</span></li>
+            <li><span class="item">Truffle Champignon<small>Truffle mushroom</small></span><span class="price">350</span></li>
+          </ul>
+        </section>
+
+        <section class="cat">
+          <h2>Appetisers</h2>
+          <ul>
+            <li><span class="item">The River Volcano<small>Fish-sauce fried chicken wings, jumbo</small></span><span class="price">490</span></li>
+            <li><span class="item">Mushroom Truffle<small>Truffle mushroom soup</small></span><span class="price">220</span></li>
+            <li><span class="item">Crispy Mac'N Cheese</span><span class="price">189</span></li>
+            <li><span class="item">Sweet Corn Soup</span><span class="price">189</span></li>
+            <li><span class="item">Crispy Fried Chicken Wings<small>Fish sauce, small</small></span><span class="price">189</span></li>
+            <li><span class="item">Chicken Nuggets</span><span class="price">179</span></li>
+            <li><span class="item">Onion Rings</span><span class="price">169</span></li>
+            <li><span class="item">Mashed and Glazed<small>Mashed potato</small></span><span class="price">169</span></li>
+            <li><span class="item">French Fries</span><span class="price">119</span></li>
+          </ul>
+        </section>
+
+        <section class="cat">
+          <h2>Dessert</h2>
+          <ul>
+            <li><span class="item">Berry Nutella Pizza</span><span class="price">349</span></li>
+            <li><span class="item">Mango and Butter Cake<small>With sticky rice</small></span><span class="price">259</span></li>
+            <li><span class="item">Baked Cookie Ice Cream</span><span class="price">220</span></li>
+            <li><span class="item">Basque Cheesecake</span><span class="price">219</span></li>
+            <li><span class="item">Cake and Pandan<small>Pandan cake, pandan custard sauce</small></span><span class="price">199</span></li>
+            <li><span class="item">Passionate Panna Cotta<small>Passion fruit</small></span><span class="price">189</span></li>
+          </ul>
+        </section>
+
+        <section class="cat">
+          <h2>Sides</h2>
+          <ul>
+            <li><span class="item">Jasmine Rice</span><span class="price">60</span></li>
+            <li><span class="item">Sticky Rice</span><span class="price">60</span></li>
+            <li><span class="item">Nachos</span><span class="price">80</span></li>
+            <li><span class="item">Pecorino Cheese</span><span class="price">60</span></li>
+            <li><span class="item">Fried Egg<small>Sunny side up</small></span><span class="price">40</span></li>
+            <li><span class="item">Thai Omelette</span><span class="price">120</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="foot">Prices in Thai baht, plus service charge and VAT.<br><a href="img/food-menu.jpg" target="_blank" rel="noopener">See the original menu</a></p>
+    </div>
+  </main>
+</body>
+</html>
